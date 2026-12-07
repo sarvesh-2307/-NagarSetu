@@ -1,0 +1,289 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Citizen Dashboard | NagarSetu{% endblock %}
+
+{% block content %}
+
+<div class="dashboard-container">
+
+    <aside class="sidebar glass">
+
+        <div class="sidebar-logo">
+            <div class="logo-icon">
+                <i class="fa-solid fa-city"></i>
+            </div>
+            <div>
+                <h2>NagarSetu</h2>
+                <span>Smart City Platform</span>
+            </div>
+        </div>
+
+        <div class="sidebar-menu">
+
+            <p class="menu-heading">MAIN MENU</p>
+
+            <a href="{% url 'citizen_dashboard' %}" class="menu-item active">
+                <i class="fa-solid fa-house"></i>
+                <span>Dashboard</span>
+            </a>
+
+            <a href="{% url 'complaints:create' %}" class="menu-item">
+                <i class="fa-solid fa-file-circle-plus"></i>
+                <span>New Complaint</span>
+            </a>
+
+            <a href="{% url 'complaints:list' %}" class="menu-item">
+                <i class="fa-solid fa-clipboard-list"></i>
+                <span>My Complaints</span>
+            </a>
+
+            <a href="{% url 'complaints:history' %}" class="menu-item">
+                <i class="fa-solid fa-clock-rotate-left"></i>
+                <span>Complaint History</span>
+            </a>
+
+            <p class="menu-heading">ACCOUNT</p>
+
+            <a href="{% url 'profile' %}" class="menu-item">
+                <i class="fa-solid fa-user"></i>
+                <span>My Profile</span>
+            </a>
+
+            <a href="#recent-complaints" class="menu-item">
+                <i class="fa-solid fa-star"></i>
+                <span>Feedback</span>
+            </a>
+
+        </div>
+
+        <div class="sidebar-bottom">
+
+            <div class="help-card">
+                <i class="fa-solid fa-headset"></i>
+                <h4>Need Help?</h4>
+                <p>We are here to assist you.</p>
+                <button type="button">Contact Support</button>
+            </div>
+
+            <form method="POST" action="{% url 'logout' %}">
+                {% csrf_token %}
+                <button type="submit" class="menu-item logout logout-button">
+                    <i class="fa-solid fa-right-from-bracket"></i>
+                    <span>Logout</span>
+                </button>
+            </form>
+
+        </div>
+
+    </aside>
+
+
+    <main class="main-content">
+
+        <header class="top-navbar glass">
+
+            <div class="welcome-text">
+                <h2>Citizen Dashboard</h2>
+                <p>Welcome back! Here's your city activity overview.</p>
+            </div>
+
+            <div class="navbar-actions">
+
+                <a href="{% url 'notification_list' %}" class="notification-btn">
+                    <i class="fa-regular fa-bell"></i>
+                    <span class="notification-dot"></span>
+                </a>
+
+                <div class="profile-section">
+
+                    <div class="profile-avatar">
+                        <i class="fa-solid fa-user"></i>
+                    </div>
+
+                    <div class="profile-info">
+                        <h4>{{ request.user.username }}</h4>
+                        <span>Citizen</span>
+                    </div>
+
+                    <i class="fa-solid fa-chevron-down"></i>
+
+                </div>
+
+            </div>
+
+        </header>
+
+
+        <section class="dashboard-body">
+
+            <div class="welcome-banner">
+
+                <div>
+                    <span class="banner-tag">
+                        <i class="fa-solid fa-hand-wave"></i>
+                        YOUR CITY, YOUR VOICE
+                    </span>
+
+                    <h1>Make Your City <br>Better Together.</h1>
+
+                    <p>
+                        Report civic issues, track complaints and
+                        contribute towards a smarter city.
+                    </p>
+
+                    <a href="{% url 'complaints:create' %}" class="primary-btn">
+                        <i class="fa-solid fa-plus"></i>
+                        Raise a Complaint
+                    </a>
+                </div>
+
+                <div class="banner-illustration">
+                    <i class="fa-solid fa-city"></i>
+                </div>
+
+            </div>
+
+
+            <div class="section-heading">
+                <div>
+                    <h2>Overview</h2>
+                    <p>Your complaint statistics</p>
+                </div>
+            </div>
+
+
+            <div class="stats-grid">
+
+                <div class="stat-card glass">
+                    <div class="stat-icon blue">
+                        <i class="fa-solid fa-file-lines"></i>
+                    </div>
+                    <div>
+                        <p>Total Complaints</p>
+                        <h2>{{ total_complaints }}</h2>
+                        <span>All submitted complaints</span>
+                    </div>
+                </div>
+
+                <div class="stat-card glass">
+                    <div class="stat-icon orange">
+                        <i class="fa-solid fa-hourglass-half"></i>
+                    </div>
+                    <div>
+                        <p>Pending</p>
+                        <h2>{{ pending_complaints }}</h2>
+                        <span>Awaiting resolution</span>
+                    </div>
+                </div>
+
+                <div class="stat-card glass">
+                    <div class="stat-icon green">
+                        <i class="fa-solid fa-circle-check"></i>
+                    </div>
+                    <div>
+                        <p>Resolved</p>
+                        <h2>{{ resolved_complaints }}</h2>
+                        <span>Successfully resolved</span>
+                    </div>
+                </div>
+
+                <div class="stat-card glass">
+                    <div class="stat-icon purple">
+                        <i class="fa-solid fa-rotate"></i>
+                    </div>
+                    <div>
+                        <p>In Progress</p>
+                        <h2>{{ in_progress_complaints }}</h2>
+                        <span>Currently being processed</span>
+                    </div>
+                </div>
+
+            </div>
+
+
+            <div class="complaints-container glass" id="recent-complaints">
+
+                <div class="section-header">
+
+                    <div>
+                        <h3>Recent Complaints</h3>
+                        <p>Your latest submitted complaints</p>
+                    </div>
+
+                    <a href="{% url 'complaints:list' %}" class="view-all-btn">
+                        View All <i class="fas fa-arrow-right"></i>
+                    </a>
+
+                </div>
+
+
+                <div class="recent-complaints-list">
+
+                    {% for complaint in recent_complaints %}
+
+                    <div class="recent-complaint-row">
+
+                        <div class="complaint-main">
+                            <h4>{{ complaint.title }}</h4>
+                            <span>Complaint #{{ complaint.id }}</span>
+                        </div>
+
+                        <div class="complaint-department">
+                            <small>Department</small>
+
+                            {% if complaint.department %}
+                            {{ complaint.department.name }}
+                            {% else %}
+                            Manual Review Required
+                            {% endif %}
+                        </div>
+
+                        <div class="complaint-date">
+                            <small>Date</small>
+                            {{ complaint.created_at|date:"d M Y" }}
+                        </div>
+
+                        <div class="complaint-status">
+                            <span class="status-badge status-{{ complaint.status|lower }}">
+                                {{ complaint.get_status_display }}
+                            </span>
+                        </div>
+
+                    </div>
+
+                    {% empty %}
+
+                    <div class="empty-state">
+
+                        <div class="empty-icon">
+                            <i class="fa-solid fa-folder-open"></i>
+                        </div>
+
+                        <h3>No Complaints Yet</h3>
+
+                        <p>
+                            You haven't submitted any complaints.
+                            Start by reporting an issue in your area.
+                        </p>
+
+                        <a href="{% url 'complaints:create' %}" class="primary-btn">
+                            <i class="fa-solid fa-plus"></i>
+                            Create Complaint
+                        </a>
+
+                    </div>
+
+                    {% endfor %}
+
+                </div>
+
+            </div>
+
+        </section>
+
+    </main>
+
+</div>
+
+{% endblock %}

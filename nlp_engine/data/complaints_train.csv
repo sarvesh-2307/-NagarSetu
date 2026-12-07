@@ -1,0 +1,281 @@
+text,department
+"Street light is not working since 2 days",ELEC
+"Street lamp is off near the corner",ELEC
+"Electric pole has sparks",ELEC
+"Power supply is not available in our lane",ELEC
+"Bijli ki light kharab hai",ELEC
+"Street light band hai",ELEC
+"Electric wire is hanging dangerously",ELEC
+"Transformer is making loud noise",ELEC
+"Bijli ka khamba toot gaya hai",ELEC
+"There is no electricity in my area",ELEC
+"Electricity pole se current aa raha hai",ELEC
+"Pole light is flickering at night",ELEC
+"Light bhi band h 2 dino se",ELEC
+"Batti band hai gali mein raat se",ELEC
+"Light nahi jal rahi hai main road par",ELEC
+"Bijli nahi aa rahi subah se",ELEC
+"Light gayi hui hai poore mohalle mein",ELEC
+"Transformer kharab ho gaya hai",ELEC
+"Short circuit on electric pole near temple",ELEC
+"Streetlight bulb is fused for one week",ELEC
+"Open electric junction box is dangerous",ELEC
+"High voltage fluctuation damaging appliances",ELEC
+"Wire hanging low over the street",ELEC
+"Pole se spark nikal raha hai",ELEC
+"Raat ko andhera rehta hai light band hone se",ELEC
+"Khamba jhuk gaya hai bijli ka",ELEC
+"Street light off near bus stop",ELEC
+"No power supply since yesterday night",ELEC
+"Meter box is sparking outside house",ELEC
+"Bijli ka taar toot kar gir gaya hai",ELEC
+"Street lamp not working since 3 days",ELEC
+"Power cut for more than 10 hours",ELEC
+"Transformer se tel leak ho raha hai",ELEC
+"Electric pole light needs replacement",ELEC
+"Darkness on road because street light is off",ELEC
+"Batti nahi hai colony mein",ELEC
+"Light pole damaged by truck",ELEC
+"Frequent power outage in sector 4",ELEC
+"Bijli vibhag ki line kharab hai",ELEC
+"Street light fuse ho gayi hai",ELEC
+"Garbage is not collected for 3 days",SANI
+"Dustbin is overflowing on the street",SANI
+"Road is full of garbage and waste",SANI
+"Kachra nahi uthaya ja raha hai",SANI
+"Safai nahi ho rahi hai",SANI
+"Garbage is lying near my house",SANI
+"Dirty surroundings and trash pileup",SANI
+"Dustbin is completely full",SANI
+"There is garbage everywhere in the lane",SANI
+"Nagar nigam ki safai gaadi nahi aayi",SANI
+"Waste collection van has not arrived",SANI
+"Sweeping is not done on our road",SANI
+"Kooda sadak par faila hua hai",SANI
+"Garbage nahi utha pichle 4 dino se",SANI
+"Kachra gaadi roz nahi aati",SANI
+"Gali mein bahut kachra jama hai",SANI
+"Dustbin tut gaya hai aur kooda bahar gir raha hai",SANI
+"Foul smell due to uncollected garbage",SANI
+"Trash heap near school gate",SANI
+"Safai karamchari nahi aa rahe hain",SANI
+"Public dustbin is missing in our lane",SANI
+"Waste is dumped in open plot",SANI
+"Kachre ka dher laga hai mod par",SANI
+"Road sweeping required urgently",SANI
+"Plastic waste blocking the corner",SANI
+"Garbaje pickup is irregular in ward 3",SANI
+"Nagar nigam kooda nahi utha raha",SANI
+"Dirty street needs immediate cleaning",SANI
+"Overflowing community bin attracting flies",SANI
+"Kachra uthane wali gaadi band hai",SANI
+"Garbage pile near market area",SANI
+"Rotting waste on footpath",SANI
+"Gali mein safai bilkul nahi hai",SANI
+"Trash bags lying outside society gate",SANI
+"Koodadan bhar gaya hai",SANI
+"Sanitation workers not cleaning drain side waste",SANI
+"Solid waste not cleared since Monday",SANI
+"Kachra jalaya ja raha hai gali mein",SANI
+"Unclean surroundings near hospital",SANI
+"Daily waste collection stopped in block B",SANI
+"Water supply is not coming since morning",WATER
+"There is no water in our area",WATER
+"Water pipeline is leaking badly",WATER
+"Pani nahi aa raha hai",WATER
+"Ganda pani supply ho raha hai",WATER
+"Water pressure is very low",WATER
+"Public water tap is broken",WATER
+"Drinking water problem in my area",WATER
+"Pipeline se pani leak ho raha hai",WATER
+"Nalkoop is not working",WATER
+"Overhead water tank pipe is leaking",WATER
+"Contaminated tap water coming at home",WATER
+"Paani nahi aa raha 2 dino se",WATER
+"Pani ki samasya bahut badh gayi hai",WATER
+"Nal mein ganda aur badbudar pani aa raha hai",WATER
+"Main water line burst near chowk",WATER
+"Peene ka pani nahi mil raha",WATER
+"Water tanker has not arrived",WATER
+"Low water pressure on first floor",WATER
+"Tap water is muddy and yellow",WATER
+"Pani ki tanki khali padi hai",WATER
+"Broken municipal water valve wasting water",WATER
+"Paani leak ho raha hai road par pipe se",WATER
+"No drinking water supply since yesterday",WATER
+"Handpump kharab hai mohalle ka",WATER
+"Water supply timing is very irregular",WATER
+"Pani mein keede aur mitti aa rahi hai",WATER
+"Pipeline leakage causing water wastage",WATER
+"Municipal tap is dry for three days",WATER
+"Pani ka pressure bilkul kam hai",WATER
+"Dirty water mixing in drinking line",WATER
+"Water connection pipe is damaged",WATER
+"Subah se paani nahi aaya ghar mein",WATER
+"Borewell motor is not working",WATER
+"Drinking water pipeline broken",WATER
+"Pani ki supply band hai aaj",WATER
+"Leakage in main supply line",WATER
+"Smelly water coming from municipal tap",WATER
+"Ghar mein pani ki boond nahi aa rahi",WATER
+"Public water standpost is leaking",WATER
+"There is a big pothole on the road",ROAD
+"One pathole on road due to this multiple accident can occur",ROAD
+"Road is damaged and needs urgent repair",ROAD
+"Speed breaker is broken and causing accidents",ROAD
+"Sadak par bahut bade gaddhe hain",ROAD
+"Road construction is incomplete",ROAD
+"Footpath tiles are broken",ROAD
+"Road surface is damaged near chowk",ROAD
+"Accidents are happening due to potholes",ROAD
+"Sadak toot gayi hai",ROAD
+"Deep pathole in middle of street",ROAD
+"Road needs maintenance immediately",ROAD
+"Road me gaada h",ROAD
+"Sadak mein bada khadda ho gaya hai",ROAD
+"Road hole causing bikes to slip",ROAD
+"Gaada hone ki wajah se accident horhe h",ROAD
+"Khaddha bharne ki zaroorat hai road par",ROAD
+"Broken tar road near railway crossing",ROAD
+"Road par gaddhe hi gaddhe hain",ROAD
+"Asphalt washed away leaving huge potholes",ROAD
+"Speed breaker without paint causing accidents",ROAD
+"Footpath is caved in near bus stand",ROAD
+"Uneven road surface damaging vehicles",ROAD
+"Sadak ki marammat karwayi jaye",ROAD
+"Potholes filled with rainwater causing falls",ROAD
+"Road divider is broken",ROAD
+"Gaddha bahut gehra hai main road par",ROAD
+"Incomplete road digging left open",ROAD
+"Pathole near school gate is dangerous",ROAD
+"Road patching work pending for months",ROAD
+"Two wheelers falling due to road hole",ROAD
+"Sadak dhans gayi hai barish ke baad",ROAD
+"Damaged speed breaker near market",ROAD
+"Pothole on main highway junction",ROAD
+"Road edge is crumbling",ROAD
+"Bada gaada hai chauraha par",ROAD
+"Street surface full of cracks and holes",ROAD
+"Road repair not done after cable laying",ROAD
+"Pavement tiles missing on footpath",ROAD
+"Dangerous pothole causing traffic jam",ROAD
+"Drain is blocked near our gate",DRAIN
+"Sewage water is overflowing on street",DRAIN
+"Drainage system is damaged",DRAIN
+"Nali jam ho gayi hai",DRAIN
+"Gutter ka pani road par aa raha hai",DRAIN
+"Drain water is not flowing",DRAIN
+"Sewer line is blocked",DRAIN
+"Nali ka pani ghar mein aa raha hai",DRAIN
+"Manhole cover is broken and overflowing",DRAIN
+"Bad smell from open drainage",DRAIN
+"Storm water drain is choked",DRAIN
+"Gutter overflow ho raha hai",DRAIN
+"Naali mein kachra fasa hua hai",DRAIN
+"Sewer jam hone se pani bhar gaya hai",DRAIN
+"Open manhole without lid on street",DRAIN
+"Nali ki safai nahi hui mahino se",DRAIN
+"Gutter ka dhakkan toota hua hai",DRAIN
+"Blocked drainage causing waterlogging",DRAIN
+"Sewage backflow in ground floor bathroom",DRAIN
+"Nali band hai aur badboo aa rahi hai",DRAIN
+"Main sewer pipe is choked",DRAIN
+"Dirty drain water stagnating outside gate",DRAIN
+"Rainwater drain is completely clogged",DRAIN
+"Manhole se ganda pani beh raha hai",DRAIN
+"Naali toot gayi hai gali ki",DRAIN
+"Overflowing gutter creating unhygienic condition",DRAIN
+"Chamber cover is missing on road",DRAIN
+"Sewerage line repair required urgently",DRAIN
+"Nali ka pani sadak par jama hai",DRAIN
+"Choked culvert near colony entrance",DRAIN
+"Drainage slab is broken",DRAIN
+"Gutter line blocked behind market",DRAIN
+"Stagnant sewage water near shops",DRAIN
+"Nali overflow ho kar ghar ke bahar aa rahi",DRAIN
+"Sewer cleaning machine needed",DRAIN
+"Open drain is overflowing",DRAIN
+"Manhole lid is cracked and unsafe",DRAIN
+"Drainage blockage causing mosquito breeding",DRAIN
+"Ganda naala saaf karwaya jaye",DRAIN
+"Sewer chamber is overflowing since 2 days",DRAIN
+"Park is not maintained properly",GARDEN
+"Trees need trimming near electric lines",GARDEN
+"Grass in the park is overgrown",GARDEN
+"Park mein safai nahi hai",GARDEN
+"Garden plants are damaged",GARDEN
+"Broken tree branches are dangerous",GARDEN
+"Park swing and bench are broken",GARDEN
+"Public garden needs maintenance",GARDEN
+"Ped paudhon ki dekhbhal nahi ho rahi",GARDEN
+"Park mein ghaas bahut badh gayi hai",GARDEN
+"Garden gate and lawn are ruined",GARDEN
+"Overgrown bushes in public park",GARDEN
+"Bagicha mein jhule toote hue hain",GARDEN
+"Ped ki tahaniya sadak par jhuk rahi hain",GARDEN
+"Park benches are rusted and broken",GARDEN
+"No gardener comes to water plants",GARDEN
+"Dry plants and dead trees in park",GARDEN
+"Park lighting and walking track damaged",GARDEN
+"Tree branches blocking street sign",GARDEN
+"Children park needs grass cutting",GARDEN
+"Pedon ki katai chhatai zaroori hai",GARDEN
+"Park mein paudhe sookh rahe hain",GARDEN
+"Fallen tree branch in public garden",GARDEN
+"Garden boundary wall is broken",GARDEN
+"Lawn mower needed for colony park",GARDEN
+"Bagicha ki halat bahut kharab hai",GARDEN
+"Overgrown weeds in neighborhood park",GARDEN
+"Park fountain is not working",GARDEN
+"Dangerous leaning tree needs trimming",GARDEN
+"Public park gate is broken",GARDEN
+"Paudhon ko pani nahi diya ja raha",GARDEN
+"Park walking path is full of weeds",GARDEN
+"Tree fell on park fence",GARDEN
+"Garden swings unsafe for kids",GARDEN
+"Park ki ghaas kaatne ki zaroorat hai",GARDEN
+"Broken gazebo in municipal garden",GARDEN
+"Park mein ped katne wale hain",GARDEN
+"Green belt area is neglected",GARDEN
+"Garden soil eroded and plants uprooted",GARDEN
+"Park maintenance has stopped",GARDEN
+"Mosquitoes are spreading diseases in area",HEALTH
+"There is a dengue problem in our locality",HEALTH
+"Public health inspection is required",HEALTH
+"Machhar bahut ho gaye hain",HEALTH
+"Stray animals are creating problems",HEALTH
+"Dead animal is lying on the road",HEALTH
+"Fogging is required in our area",HEALTH
+"Mosquito fogging has not been done",HEALTH
+"Public health problem due to stagnant water",HEALTH
+"Dead dog is lying near my house",HEALTH
+"Stray dog menace in our colony",HEALTH
+"Dengue larvae breeding in locality",HEALTH
+"Machar marne ki dawai chhidkao",HEALTH
+"Fogging machine nahi aayi is mahine",HEALTH
+"Stray dogs biting people in lane",HEALTH
+"Dead cow lying near market road",HEALTH
+"Malaria and dengue cases increasing",HEALTH
+"Bad smell from dead animal carcass",HEALTH
+"Anti larval spray needed in ward 5",HEALTH
+"Aawara kutte bachhon par hamla kar rahe hain",HEALTH
+"Machhar bahut zyada ho rahe hain raat ko",HEALTH
+"Dead cat lying near park gate",HEALTH
+"Sanitary and health inspection needed at food stall",HEALTH
+"Stray cattle blocking traffic and causing hazard",HEALTH
+"Dengue fever spreading in neighborhood",HEALTH
+"Fogging has not been done since 2 months",HEALTH
+"Dead animal removal required urgently",HEALTH
+"Mosquito breeding in open containers",HEALTH
+"Rabies risk from stray dogs",HEALTH
+"Health hazard due to rotting carcass",HEALTH
+"Machhar bhagane ke liye fogging karwayein",HEALTH
+"Stray pigs roaming in residential street",HEALTH
+"Outbreak of viral fever and dengue",HEALTH
+"Dead rat smell in market lane",HEALTH
+"Public health department fogging request",HEALTH
+"Aggressive stray dogs near school",HEALTH
+"Mosquitoes biting children in evening",HEALTH
+"Animal carcass needs immediate disposal",HEALTH
+"Dengue prevention spray required",HEALTH
+"Aawara pashu sadak par ghoom rahe hain",HEALTH

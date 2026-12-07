@@ -1,0 +1,11 @@
+text,expected_departments
+"road me gaada h sath me light bhi band h 2 dino se to bhut sare accident horhe h",ROAD|ELEC
+"street light is not working since 2 days and one pathole on road due to this multiple accident can occur",ELEC|ROAD
+"Street light not working near my house and also garbage is not collected for 3 days",ELEC|SANI
+"Water pipeline is leaking and drain is blocked near main gate",WATER|DRAIN
+"1. Street lamp is off. 2. Dustbin is overflowing. 3. Water supply is not coming.",ELEC|SANI|WATER
+"Bijli ki light kharab hai aur sadak par bahut bade gaddhe hain",ELEC|ROAD
+"Park is not maintained and mosquitoes are spreading dengue",GARDEN|HEALTH
+"Garbage is not collected and stray animals are creating problems",SANI|HEALTH
+"Speed breaker is broken and sewer line is blocked",ROAD|DRAIN
+"kachra nahi utha aur paani nahi aa raha hai 2 dino se",SANI|WATER

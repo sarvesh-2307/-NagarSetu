@@ -1,0 +1,393 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Complaint History | NagarSetu{% endblock %}
+
+{% block content %}
+
+<style>
+    .history-page {
+        max-width: 1200px;
+        margin: 35px auto;
+        padding: 20px;
+    }
+
+    .history-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 25px;
+        gap: 15px;
+    }
+
+    .history-header h2 {
+        color: #173b68;
+        font-size: 28px;
+        margin-bottom: 7px;
+    }
+
+    .history-header p {
+        color: #718096;
+    }
+
+    .back-dashboard {
+        background: #2563eb;
+        color: white;
+        padding: 12px 18px;
+        border-radius: 10px;
+        text-decoration: none;
+        font-weight: 600;
+    }
+
+    .history-summary {
+        display: flex;
+        align-items: center;
+        gap: 15px;
+        padding: 22px;
+        border-radius: 16px;
+        background: linear-gradient(120deg, #2563eb, #06b6d4);
+        color: white;
+        margin-bottom: 25px;
+    }
+
+    .history-summary i {
+        font-size: 35px;
+    }
+
+    .history-summary h3 {
+        font-size: 25px;
+        margin-bottom: 4px;
+    }
+
+    .history-list {
+        display: flex;
+        flex-direction: column;
+        gap: 18px;
+    }
+
+    .history-card {
+        background: rgba(255, 255, 255, 0.9);
+        border: 1px solid #e2e8f0;
+        border-radius: 16px;
+        padding: 23px;
+        box-shadow: 0 5px 20px rgba(0, 0, 0, 0.04);
+    }
+
+    .history-card-top {
+        display: flex;
+        justify-content: space-between;
+        align-items: flex-start;
+        gap: 15px;
+        margin-bottom: 18px;
+    }
+
+    .history-card h3 {
+        color: #173b68;
+        font-size: 19px;
+        margin-bottom: 7px;
+    }
+
+    .complaint-id {
+        color: #64748b;
+        font-size: 13px;
+    }
+
+    .history-details {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 18px;
+        padding: 17px 0;
+        border-top: 1px solid #e2e8f0;
+        border-bottom: 1px solid #e2e8f0;
+    }
+
+    .detail-item small {
+        display: block;
+        color: #94a3b8;
+        margin-bottom: 6px;
+    }
+
+    .detail-item span {
+        color: #334155;
+        font-weight: 600;
+        font-size: 14px;
+    }
+
+    .status-badge {
+        display: inline-block;
+        padding: 7px 13px;
+        border-radius: 30px;
+        font-size: 12px;
+        font-weight: 700;
+    }
+
+    .status-submitted {
+        background: #dbeafe;
+        color: #1d4ed8;
+    }
+
+    .status-assigned {
+        background: #fef3c7;
+        color: #92400e;
+    }
+
+    .status-in_progress {
+        background: #ede9fe;
+        color: #6d28d9;
+    }
+
+    .status-resolved {
+        background: #dcfce7;
+        color: #166534;
+    }
+
+    .status-rejected {
+        background: #fee2e2;
+        color: #b91c1c;
+    }
+
+    .status-reopened {
+        background: #ffedd5;
+        color: #c2410c;
+    }
+
+    .history-footer {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-top: 17px;
+        gap: 12px;
+    }
+
+    .history-date {
+        color: #64748b;
+        font-size: 13px;
+    }
+
+    .details-btn {
+        background: #eff6ff;
+        color: #2563eb;
+        text-decoration: none;
+        padding: 10px 15px;
+        border-radius: 9px;
+        font-weight: 600;
+        font-size: 13px;
+    }
+
+    .details-btn:hover {
+        background: #dbeafe;
+    }
+
+    .empty-history {
+        text-align: center;
+        background: white;
+        padding: 65px 20px;
+        border-radius: 18px;
+        border: 1px solid #e2e8f0;
+    }
+
+    .empty-history i {
+        font-size: 55px;
+        color: #94a3b8;
+        margin-bottom: 18px;
+    }
+
+    .empty-history h3 {
+        color: #173b68;
+        margin-bottom: 10px;
+    }
+
+    .empty-history p {
+        color: #718096;
+        margin-bottom: 20px;
+    }
+
+    @media(max-width: 700px) {
+        .history-header {
+            flex-direction: column;
+            align-items: flex-start;
+        }
+
+        .history-card-top {
+            flex-direction: column;
+        }
+
+        .history-details {
+            grid-template-columns: 1fr;
+        }
+
+        .history-footer {
+            flex-direction: column;
+            align-items: flex-start;
+        }
+    }
+</style>
+
+
+<div class="history-page">
+
+    <!-- HEADER -->
+    <div class="history-header">
+
+        <div>
+            <h2>
+                <i class="fa-solid fa-clock-rotate-left"></i>
+                Complaint History
+            </h2>
+
+            <p>Track all your submitted complaints and their current status.</p>
+        </div>
+
+        <a href="{% url 'citizen_dashboard' %}" class="back-dashboard">
+            <i class="fa-solid fa-arrow-left"></i>
+            Dashboard
+        </a>
+
+    </div>
+
+
+    <!-- SUMMARY -->
+    <div class="history-summary">
+
+        <i class="fa-solid fa-folder-open"></i>
+
+        <div>
+            <h3>{{ total_complaints }}</h3>
+            <p>Total Complaint Records</p>
+        </div>
+
+    </div>
+
+
+    <!-- HISTORY LIST -->
+    <div class="history-list">
+
+        {% for complaint in complaints %}
+
+        <div class="history-card">
+
+            <div class="history-card-top">
+
+                <div>
+                    <h3>{{ complaint.title }}</h3>
+
+                    <span class="complaint-id">
+                        Complaint #{{ complaint.id }}
+                    </span>
+                </div>
+
+                <span class="status-badge status-{{ complaint.status|lower }}">
+                    {{ complaint.get_status_display }}
+                </span>
+
+            </div>
+
+
+            <!-- COMPLAINT INFORMATION -->
+            <div class="history-details">
+
+                <div class="detail-item">
+                    <small>Department</small>
+
+                    <span>
+                        {% if complaint.department %}
+                        {{ complaint.department.name }}
+                        {% else %}
+                        Manual Review Required
+                        {% endif %}
+                    </span>
+                </div>
+
+
+                <div class="detail-item">
+                    <small>Location</small>
+                    <span>{{ complaint.location }}</span>
+                </div>
+
+
+                <div class="detail-item">
+                    <small>Priority</small>
+                    <span>{{ complaint.get_priority_display }}</span>
+                </div>
+
+            </div>
+
+
+            <!-- STATUS TIMELINE -->
+            <div style="margin-top: 18px;">
+
+                <h4 style="color: #173b68; margin-bottom: 13px;">
+                    <i class="fa-solid fa-timeline"></i>
+                    Status History
+                </h4>
+
+                {% for record in complaint.history.all %}
+
+                <div style="border-left: 3px solid #2563eb; padding: 3px 0 14px 15px; margin-left: 5px;">
+
+                    <strong style="color: #334155;">
+                        {{ record.get_new_status_display }}
+                    </strong>
+
+                    <p style="font-size: 13px; color: #64748b; margin-top: 5px;">
+                        {{ record.remarks|default:"Status updated." }}
+                    </p>
+
+                    <small style="color: #94a3b8;">
+                        {{ record.created_at|date:"d M Y, h:i A" }}
+                    </small>
+
+                </div>
+
+                {% empty %}
+
+                <p style="color: #94a3b8; font-size: 13px;">
+                    No status history available.
+                </p>
+
+                {% endfor %}
+
+            </div>
+
+
+            <!-- FOOTER -->
+            <div class="history-footer">
+
+                <span class="history-date">
+                    <i class="fa-regular fa-calendar"></i>
+                    Submitted: {{ complaint.created_at|date:"d M Y" }}
+                </span>
+
+                <a href="{% url 'complaints:detail' complaint.id %}" class="details-btn">
+                    View Details
+                    <i class="fa-solid fa-arrow-right"></i>
+                </a>
+
+            </div>
+
+        </div>
+
+        {% empty %}
+
+        <div class="empty-history">
+
+            <i class="fa-solid fa-folder-open"></i>
+
+            <h3>No Complaint History Found</h3>
+
+            <p>You haven't submitted any complaints yet.</p>
+
+            <a href="{% url 'complaints:create' %}" class="back-dashboard">
+                <i class="fa-solid fa-plus"></i>
+                Submit Your First Complaint
+            </a>
+
+        </div>
+
+        {% endfor %}
+
+    </div>
+
+</div>
+
+{% endblock %}

@@ -1,0 +1,131 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Raise Complaint | NagarSetu{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'css/complaint.css' %}">
+{% endblock %}
+
+{% block content %}
+
+<div class="complaint-page">
+
+    <div class="complaint-container">
+
+        <div class="complaint-header">
+            <a href="{% url 'citizen_dashboard' %}" class="back-link">
+                <i class="fa-solid fa-arrow-left"></i> Back to Dashboard
+            </a>
+
+            <span class="form-badge">
+                <i class="fa-solid fa-building-circle-check"></i>
+                Citizen Services
+            </span>
+
+            <h1>Raise a Complaint</h1>
+
+            <p>
+                Help us improve your city. Report your civic issue
+                and let NagarSetu route it to the right department.
+            </p>
+        </div>
+
+        <div class="complaint-card glass">
+
+            <div class="card-heading">
+                <div class="heading-icon">
+                    <i class="fa-solid fa-file-circle-plus"></i>
+                </div>
+
+                <div>
+                    <h2>Complaint Details</h2>
+                    <p>Fill in the information below.</p>
+                </div>
+            </div>
+
+            {% if messages %}
+            {% for message in messages %}
+            <div class="alert-message {{ message.tags }}">
+                {{ message }}
+            </div>
+            {% endfor %}
+            {% endif %}
+
+            <form method="POST" enctype="multipart/form-data" id="complaintForm">
+
+                {% csrf_token %}
+                <input type="hidden" name="submission_token" value="{{ submission_token }}">
+
+                <div class="form-group">
+                    <label for="title">Complaint Title <span>*</span></label>
+
+                    <input type="text" id="title" name="title" placeholder="e.g. Street light not working"
+                        maxlength="200" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="description">
+                        Complaint Description <span>*</span>
+                    </label>
+
+                    <textarea id="description" name="description" rows="5"
+                        placeholder="Describe your problem in detail..." required></textarea>
+
+                    <small>
+                        Explain the issue clearly so the department
+                        can understand and resolve it.
+                    </small>
+                </div>
+
+                <div class="form-group">
+                    <label for="location">Complaint Location <span>*</span></label>
+
+                    <textarea id="location" name="location" rows="2"
+                        placeholder="Enter area, street, landmark or address" required></textarea>
+                </div>
+
+                <div class="form-group">
+                    <label for="image">Upload Supporting Image</label>
+
+                    <input type="file" id="image" name="image" accept="image/*">
+
+                    <small>Optional: Upload an image of the civic issue.</small>
+                </div>
+
+                <div class="ai-info">
+                    <div class="ai-icon">
+                        <i class="fa-solid fa-brain"></i>
+                    </div>
+
+                    <div>
+                        <h3>AI-Powered Department Detection</h3>
+                        <p>
+                            Our NLP classifier will analyse your complaint
+                            and identify the appropriate municipal department.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="form-buttons">
+
+                    <button type="submit" class="submit-btn">
+                        <i class="fa-solid fa-paper-plane"></i>
+                        Submit Complaint
+                    </button>
+
+                    <a href="{% url 'citizen_dashboard' %}" class="cancel-btn">
+                        Cancel
+                    </a>
+
+                </div>
+
+            </form>
+
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}

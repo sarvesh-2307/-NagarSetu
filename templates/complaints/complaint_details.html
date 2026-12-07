@@ -1,0 +1,322 @@
+{% extends 'base.html' %}
+
+{% block title %}Complaint Details | NagarSetu{% endblock %}
+
+{% block content %}
+
+<style>
+    .tracking-container {
+        max-width: 1100px;
+        margin: 35px auto;
+        padding: 20px;
+    }
+
+    .tracking-header {
+        margin-bottom: 25px;
+    }
+
+    .tracking-header h1 {
+        color: #1e293b;
+        font-size: 28px;
+    }
+
+    .tracking-header p {
+        color: #64748b;
+        margin-top: 8px;
+    }
+
+    .tracking-card {
+        background: rgba(255, 255, 255, 0.85);
+        border: 1px solid #e2e8f0;
+        border-radius: 18px;
+        padding: 25px;
+        margin-bottom: 22px;
+    }
+
+    .tracking-card h2 {
+        color: #1e293b;
+        font-size: 20px;
+        margin-bottom: 20px;
+    }
+
+    .complaint-title {
+        font-size: 23px;
+        color: #2563eb;
+        margin-bottom: 10px;
+    }
+
+    .complaint-id {
+        color: #94a3b8;
+        font-size: 13px;
+    }
+
+    .complaint-description {
+        color: #475569;
+        line-height: 1.7;
+        margin-top: 18px;
+    }
+
+    .details-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+        gap: 22px;
+    }
+
+    .detail-item span {
+        display: block;
+        color: #94a3b8;
+        font-size: 13px;
+        margin-bottom: 7px;
+    }
+
+    .detail-item strong {
+        color: #334155;
+        font-size: 15px;
+    }
+
+    .status-badge {
+        display: inline-block;
+        padding: 8px 17px;
+        border-radius: 25px;
+        background: #dbeafe;
+        color: #2563eb;
+        font-weight: 700;
+        font-size: 13px;
+    }
+
+    .history-item {
+        position: relative;
+        padding: 0 0 25px 30px;
+        border-left: 2px solid #bfdbfe;
+        margin-left: 8px;
+    }
+
+    .history-item:last-child {
+        border-left: 2px solid transparent;
+        padding-bottom: 0;
+    }
+
+    .history-dot {
+        position: absolute;
+        left: -9px;
+        top: 0;
+        width: 16px;
+        height: 16px;
+        background: #2563eb;
+        border-radius: 50%;
+        border: 3px solid #dbeafe;
+    }
+
+    .history-item h3 {
+        color: #1e293b;
+        font-size: 16px;
+        margin-bottom: 6px;
+    }
+
+    .history-date {
+        color: #94a3b8;
+        font-size: 12px;
+    }
+
+    .history-remarks {
+        color: #64748b;
+        font-size: 14px;
+        margin-top: 10px;
+        line-height: 1.6;
+    }
+
+    .complaint-image {
+        max-width: 100%;
+        width: 400px;
+        border-radius: 12px;
+        margin-top: 18px;
+    }
+
+    .back-btn {
+        display: inline-block;
+        padding: 12px 20px;
+        background: linear-gradient(135deg, #2563eb, #06b6d4);
+        color: white;
+        text-decoration: none;
+        border-radius: 10px;
+        font-weight: 600;
+        margin-bottom: 20px;
+    }
+
+    .empty-history {
+        color: #94a3b8;
+        font-size: 14px;
+    }
+
+    @media(max-width:600px) {
+        .tracking-container {
+            padding: 12px;
+        }
+
+        .tracking-header h1 {
+            font-size: 23px;
+        }
+    }
+</style>
+
+
+<div class="tracking-container">
+
+    <a href="{% url 'complaints:list' %}" class="back-btn">
+        <i class="fa-solid fa-arrow-left"></i>
+        Back to My Complaints
+    </a>
+
+
+    <div class="tracking-header">
+        <h1>Complaint Details & Tracking</h1>
+        <p>View your complaint information and status updates.</p>
+    </div>
+
+
+    <!-- COMPLAINT INFORMATION -->
+
+    <div class="tracking-card">
+
+        <span class="complaint-id">
+            Complaint #{{ complaint.id }}
+        </span>
+
+        <h2 class="complaint-title">
+            {{ complaint.title }}
+        </h2>
+
+        <span class="status-badge">
+            {{ complaint.get_status_display }}
+        </span>
+
+        <p class="complaint-description">
+            {{ complaint.description }}
+        </p>
+
+        {% if complaint.image %}
+        <img src="{{ complaint.image.url }}" class="complaint-image" alt="Complaint Image">
+        {% endif %}
+
+    </div>
+
+
+    <!-- COMPLAINT DETAILS -->
+
+    <div class="tracking-card">
+
+        <h2>Complaint Information</h2>
+
+        <div class="details-grid">
+
+            <div class="detail-item">
+                <span>Department</span>
+                <strong>
+                    {% if complaint.department %}
+                    {{ complaint.department.name }}
+                    {% else %}
+                    Manual Review Required
+                    {% endif %}
+                </strong>
+            </div>
+
+            <div class="detail-item">
+                <span>Priority</span>
+                <strong>{{ complaint.get_priority_display }}</strong>
+            </div>
+
+            <div class="detail-item">
+                <span>Location</span>
+                <strong>{{ complaint.location }}</strong>
+            </div>
+
+            <div class="detail-item">
+                <span>Submitted On</span>
+                <strong>{{ complaint.created_at|date:"d M Y, h:i A" }}</strong>
+            </div>
+
+            <div class="detail-item">
+                <span>Last Updated</span>
+                <strong>{{ complaint.updated_at|date:"d M Y, h:i A" }}</strong>
+            </div>
+
+            <div class="detail-item">
+                <span>Assigned Officer</span>
+                <strong>
+                    {% if complaint.assigned_officer %}
+                    {{ complaint.assigned_officer.username }}
+                    {% else %}
+                    Not Assigned
+                    {% endif %}
+                </strong>
+            </div>
+
+            {% if related_complaints %}
+            <div class="detail-item">
+                <span>Related Complaints</span>
+                <strong>
+                    {% for rel in related_complaints %}
+                    <a href="{% url 'complaints:detail' rel.id %}">#{{ rel.id }} ({{ rel.department.name|default:"Manual Review" }})</a>{% if not forloop.last %}, {% endif %}
+                    {% endfor %}
+                    &middot; <a href="{% url 'complaints:group' complaint.submission_group %}">View Group</a>
+                </strong>
+            </div>
+            {% endif %}
+
+        </div>
+
+    </div>
+
+
+    <!-- COMPLAINT HISTORY -->
+
+    <div class="tracking-card">
+
+        <h2>
+            <i class="fa-solid fa-clock-rotate-left"></i>
+            Complaint Tracking History
+        </h2>
+
+        {% if history %}
+
+        {% for item in history %}
+
+        <div class="history-item">
+
+            <div class="history-dot"></div>
+
+            <h3>{{ item.get_new_status_display|default:item.new_status }}</h3>
+
+            <span class="history-date">
+                {{ item.created_at|date:"d M Y, h:i A" }}
+            </span>
+
+            {% if item.changed_by %}
+            <p class="history-remarks">
+                Updated by: {{ item.changed_by.username }}
+            </p>
+            {% endif %}
+
+            {% if item.remarks %}
+            <p class="history-remarks">
+                {{ item.remarks }}
+            </p>
+            {% endif %}
+
+        </div>
+
+        {% endfor %}
+
+        {% else %}
+
+        <p class="empty-history">
+            No tracking history available yet.
+        </p>
+
+        {% endif %}
+
+    </div>
+
+</div>
+
+{% endblock %}

@@ -1,0 +1,228 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}My Profile | NagarSetu{% endblock %}
+
+{% block content %}
+
+<style>
+    .profile-page {
+        max-width: 950px;
+        margin: 40px auto;
+        padding: 20px;
+    }
+
+    .profile-card {
+        background: rgba(255, 255, 255, 0.85);
+        backdrop-filter: blur(15px);
+        border: 1px solid rgba(255, 255, 255, 0.6);
+        border-radius: 20px;
+        padding: 35px;
+        box-shadow: 0 10px 35px rgba(0, 0, 0, 0.08);
+    }
+
+    .profile-heading {
+        margin-bottom: 30px;
+    }
+
+    .profile-heading h2 {
+        font-size: 28px;
+        color: #173b68;
+        margin-bottom: 8px;
+    }
+
+    .profile-heading p {
+        color: #718096;
+    }
+
+    .profile-image-section {
+        text-align: center;
+        margin-bottom: 30px;
+    }
+
+    .profile-image {
+        width: 115px;
+        height: 115px;
+        border-radius: 50%;
+        object-fit: cover;
+        border: 4px solid #dbeafe;
+        margin-bottom: 12px;
+    }
+
+    .profile-placeholder {
+        width: 115px;
+        height: 115px;
+        border-radius: 50%;
+        background: #e0f2fe;
+        color: #2563eb;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 45px;
+        margin: 0 auto 12px;
+    }
+
+    .profile-form {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 22px;
+    }
+
+    .form-group {
+        display: flex;
+        flex-direction: column;
+        gap: 9px;
+    }
+
+    .form-group.full-width {
+        grid-column: 1 / -1;
+    }
+
+    .form-group label {
+        font-weight: 600;
+        color: #334155;
+    }
+
+    .form-group input,
+    .form-group textarea {
+        width: 100%;
+        padding: 13px 15px;
+        border: 1px solid #dbe3ef;
+        border-radius: 10px;
+        outline: none;
+        font-size: 14px;
+        background: #f8fafc;
+        box-sizing: border-box;
+    }
+
+    .form-group input:focus,
+    .form-group textarea:focus {
+        border-color: #2563eb;
+        background: white;
+    }
+
+    .error-message {
+        color: #dc2626;
+        font-size: 13px;
+    }
+
+    .profile-actions {
+        grid-column: 1 / -1;
+        display: flex;
+        gap: 15px;
+        margin-top: 15px;
+    }
+
+    .save-btn,
+    .back-btn {
+        padding: 13px 22px;
+        border-radius: 10px;
+        text-decoration: none;
+        font-weight: 600;
+        cursor: pointer;
+        border: none;
+    }
+
+    .save-btn {
+        background: #2563eb;
+        color: white;
+    }
+
+    .back-btn {
+        background: #e2e8f0;
+        color: #334155;
+    }
+
+    .save-btn:hover {
+        background: #1d4ed8;
+    }
+
+    .back-btn:hover {
+        background: #cbd5e1;
+    }
+
+    @media(max-width: 650px) {
+        .profile-form {
+            grid-template-columns: 1fr;
+        }
+
+        .profile-card {
+            padding: 22px;
+        }
+
+        .profile-actions {
+            flex-direction: column;
+        }
+    }
+</style>
+
+<div class="profile-page">
+
+    <div class="profile-card">
+
+        <div class="profile-heading">
+            <h2><i class="fa-solid fa-user-circle"></i> My Profile</h2>
+            <p>Manage your personal information and profile picture.</p>
+        </div>
+
+        <div class="profile-image-section">
+
+            {% if request.user.profile_image %}
+            <img src="{{ request.user.profile_image.url }}" class="profile-image" alt="Profile Picture">
+            {% else %}
+            <div class="profile-placeholder">
+                <i class="fa-solid fa-user"></i>
+            </div>
+            {% endif %}
+
+            <h3>{{ request.user.username }}</h3>
+            <p>Citizen Account</p>
+
+        </div>
+
+        <form method="POST" enctype="multipart/form-data" class="profile-form">
+
+            {% csrf_token %}
+
+            {% for field in form %}
+
+            <div
+                class="form-group {% if field.name == 'address' or field.name == 'profile_image' %}full-width{% endif %}">
+
+                <label for="{{ field.id_for_label }}">
+                    {{ field.label }}
+                </label>
+
+                {{ field }}
+
+                {% if field.errors %}
+                {% for error in field.errors %}
+                <span class="error-message">{{ error }}</span>
+                {% endfor %}
+                {% endif %}
+
+            </div>
+
+            {% endfor %}
+
+            <div class="profile-actions">
+
+                <button type="submit" class="save-btn">
+                    <i class="fa-solid fa-floppy-disk"></i>
+                    Save Changes
+                </button>
+
+                <a href="{% url 'citizen_dashboard' %}" class="back-btn">
+                    <i class="fa-solid fa-arrow-left"></i>
+                    Back to Dashboard
+                </a>
+
+            </div>
+
+        </form>
+
+    </div>
+
+</div>
+
+{% endblock %}

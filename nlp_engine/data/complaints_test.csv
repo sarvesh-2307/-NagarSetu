@@ -1,0 +1,22 @@
+text,department
+"Street lamp not working since yesterday evening",ELEC
+"No power supply in block C since night",ELEC
+"Khamba se bijli ka taar latak raha hai",ELEC
+"Garbaje has not been picked up for four days",SANI
+"Trash bin is spilling onto the footpath",SANI
+"Colony mein kachra gaadi nahi aayi",SANI
+"Tap water is muddy and smelling bad",WATER
+"Main water pipe leakage near school",WATER
+"Subah se ghar mein pani nahi aaya",WATER
+"Huge pathole on main road can cause fatal accident",ROAD
+"Damaged speed breaker near hospital gate",ROAD
+"Sadak par gaddha hone se gaadi gir rahi hai",ROAD
+"Open manhole overflowing with dirty sewage",DRAIN
+"Choked nali causing waterlogging in street",DRAIN
+"Sewerage backflow into ground floor",DRAIN
+"Park grass is too tall and swings are rusted",GARDEN
+"Fallen tree branch blocking garden path",GARDEN
+"Bagicha aur pedon ki katai zaroori hai",GARDEN
+"Heavy mosquito breeding and dengue cases rising",HEALTH
+"Dead cow lying near market needs removal",HEALTH
+"Fogging spray has not been done this month",HEALTH
